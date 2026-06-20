@@ -86,18 +86,15 @@ int igual (Lista* l1, Lista* l2)
   Lista* currentL1 = l1;
   Lista* currentL2 = l2;
 
-  while (currentL1 != NULL) {
-    if (busca(currentL2, currentL1->info) == NULL)
+  while (currentL1 != NULL && currentL2 != NULL) {
+    if (currentL1->info != currentL2->info)
       return 0;
 
     currentL1 = currentL1->prox;
     currentL2 = currentL2->prox;
   }
 
-  if (currentL2 != NULL)
-    return 0;
-
-  return 1;
+  return currentL1 == NULL && currentL2 == NULL;
 }
 
 int main (void) 
